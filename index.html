@@ -374,7 +374,7 @@ h2 em{font-style:italic;color:var(--pine-600)}
     <span class="modal-kicker">стихотворение</span>
     <h3>Моя религия — Алтай</h3>
     <div class="poem-video-wrap">
-      <video class="poem-video" src="altai_video.mp4" autoplay muted loop playsinline controls preload="metadata"></video>
+      <video class="poem-video" src="altai_video.mp4?v=2" autoplay muted loop playsinline controls preload="metadata"></video>
     </div>
     <div class="poem">
       <p>Моя религия — Алтай! Мои иконы — это горы!<br>
@@ -538,14 +538,14 @@ h2 em{font-style:italic;color:var(--pine-600)}
 .phil-note p{color:var(--ink-soft);font-size:.96rem}
 .phil-art{position:relative}
 .phil-mount{position:relative;z-index:1;height:100%;animation:philfloat 6.5s ease-in-out infinite}
-.phil-mount img{width:100%;height:calc(100% - 84px);object-fit:cover;object-position:center;display:block}
+.phil-mount img{width:100%;height:auto;object-fit:contain;object-position:center;display:block}
 @keyframes philfloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-9px) rotate(.4deg)}}
 .phil-overlay{position:absolute;left:0;right:0;bottom:4%;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;pointer-events:none}
 .phil-overlay::before{content:"";position:absolute;inset:-34px -40px;background:radial-gradient(closest-side,rgba(246,250,247,.92),rgba(246,250,247,0));z-index:-1}
 .phil-slogan{font-family:'Caveat',cursive;font-size:3rem;line-height:1.05;font-weight:700;color:var(--pine-950);text-shadow:0 1px 0 rgba(246,250,247,.9)}
 .phil-overlay .squig{width:280px;height:17px;transform:rotate(-1deg)}
 .phil-cta{display:flex;justify-content:center;margin-top:22px}
-.phil-blob{position:absolute;border-radius:50%;filter:blur(4px)}
+.phil-blob{position:absolute;border-radius:50%;filter:blur(4px);display:none}
 .phil-blob-a{width:78%;height:60%;left:-14%;top:-8%;background:radial-gradient(closest-side,rgba(232,161,61,.32),rgba(232,161,61,0));animation:blobmove 9s ease-in-out infinite}
 .phil-blob-b{width:70%;height:56%;right:-12%;bottom:-6%;background:radial-gradient(closest-side,rgba(220,239,230,.9),rgba(220,239,230,0));animation:blobmove 11s ease-in-out infinite reverse}
 @keyframes blobmove{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(10px,14px) scale(1.08)}}
