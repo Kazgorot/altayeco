@@ -1,0 +1,35 @@
+name: fetch-img
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: 'JSON array [{"name":"file.jpg","url":"https://..."}]'
+        required: true
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download files
+        env:
+          FILES: ${{ github.event.inputs.files }}
+        run: |
+          echo "$FILES" | python3 -c '
+          import json,sys,urllib.request,os
+          items=json.load(sys.stdin)
+          for it in items:
+              req=urllib.request.Request(it["url"], headers={"User-Agent":"fetch-img"})
+              data=urllib.request.urlopen(req, timeout=120).read()
+              name=os.path.join("images", it["name"])
+              open(name,"wb").write(data)
+              print(name, len(data))
+          '
+      - name: Commit
+        run: |
+          git config user.name "fetch-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add images
+          git commit -m "fetch generated assets [skip ci]" || echo "nothing to commit"
+          git push
