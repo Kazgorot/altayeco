@@ -48,8 +48,6 @@ h2 em{font-style:italic;color:var(--pine-600)}
 #header nav{display:flex;gap:26px}
 #header nav a{color:rgba(255,255,255,.85);text-decoration:none;font-weight:700;font-size:.92rem;transition:color .3s}
 #header nav a:hover{color:var(--amber-soft)}
-.header-cta{background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:#fffdf6;padding:10px 22px;border-radius:100px;font-weight:800;font-size:.88rem;text-decoration:none;box-shadow:0 10px 26px rgba(192,127,31,.4);transition:transform .3s}
-.header-cta:hover{transform:translateY(-2px)}
 @media (max-width:920px){#header nav{display:none}}
 
 .hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:var(--pine-950)}
@@ -69,12 +67,14 @@ h2 em{font-style:italic;color:var(--pine-600)}
 .hero-dots button{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;cursor:pointer;padding:0;transition:background .3s}
 .hero-dots button.on{background:var(--amber)}
 @media (max-width:720px){.hero-dots{display:none}}
+#heroTitle,#heroText{transition:opacity .45s ease}
+.hero-fade{opacity:0}
 
 #legendBtn{position:absolute;right:5%;bottom:calc(11vh + 190px);width:84px;height:84px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f4bd6b,var(--amber) 55%,var(--amber-deep));color:#fffdf6;font-family:'Caveat',cursive;font-weight:700;font-size:1.15rem;line-height:1;box-shadow:0 12px 28px rgba(192,127,31,.5);animation:legendPulse 2.2s ease-in-out infinite}
 #legendBtn::before{content:"";position:absolute;inset:-10px;border:2px dashed rgba(255,205,138,.9);border-radius:50%;animation:legendSpin 16s linear infinite}
 @keyframes legendPulse{0%,100%{transform:scale(1);box-shadow:0 14px 34px rgba(192,127,31,.5),0 0 0 0 rgba(232,161,61,.55)}50%{transform:scale(1.07);box-shadow:0 20px 48px rgba(192,127,31,.65),0 0 0 18px rgba(232,161,61,0)}}
 @keyframes legendSpin{to{transform:rotate(360deg)}}
-@media (max-width:860px){#legendBtn{position:static;width:auto;height:auto;padding:12px 28px;border-radius:100px;margin-top:8px}#legendBtn::before{display:none}}
+@media (max-width:860px){#legendBtn{width:64px;height:64px;font-size:1rem;right:4%;bottom:calc(4vh + 20px)}#legendBtn::before{display:none}}
 
 .video-wrap{border-radius:30px;overflow:hidden;box-shadow:0 34px 80px rgba(23,58,52,.25);line-height:0}
 .video-wrap video{width:100%;height:auto;display:block;object-fit:cover}
@@ -110,11 +110,11 @@ h2 em{font-style:italic;color:var(--pine-600)}
   <div class="container header-in">
     <a class="logo" href="#top" aria-label="AltayEco"><img src="{{IMG:logo}}" alt="AltayEco · травы с Алтая"></a>
     <nav>
+      <a href="#plants">Растения</a>
       <a href="#history">История</a>
       <a href="#philosophy">Принципы</a>
       <a href="#sites">Сайты</a>
     </nav>
-    <a class="header-cta" href="https://www.wildberries.ru/catalog/384458029/detail.aspx" target="_blank" rel="noopener">Wildberries</a>
   </div>
 </header>
 
@@ -130,11 +130,11 @@ h2 em{font-style:italic;color:var(--pine-600)}
   <div class="hero-shade"></div>
   <div class="container hero-in">
     <span class="kicker">AltayEco · травы с Алтая</span>
-    <h1>Мы знаем травы <em>не по каталогам</em></h1>
-    <p>Собирали, изучали и применяем их в фитотерапии больше 15 лет. Теперь составляем сборы и делимся ими с вами.</p>
-    <button class="btn btn-outline" id="legendBtn" type="button">Легенда</button>
+    <h1 id="heroTitle">Мы знаем травы <em>не по каталогам</em></h1>
+    <p id="heroText">Собирали, изучали и применяем их в фитотерапии больше 15 лет. Теперь составляем сборы и делимся ими с вами.</p>
   </div>
   <div class="hero-dots" id="heroDots"></div>
+  <button class="btn btn-outline" id="legendBtn" type="button">Легенда</button>
 </section>
 
 <section class="sec travel-sec" id="travel">
@@ -188,45 +188,45 @@ h2 em{font-style:italic;color:var(--pine-600)}
         </div>
       </div>
         <div class="chron-page">
-          <img src="{{IMG:sk2}}" alt="Скетч тушью: Телецкое озеро и кедры">
-          <div class="chron-note">Телецкое озеро — глубина и тишина кедров…</div>
+          <img src="{{IMG:sk11}}" alt="Скетч тушью: гора Белуха">
+          <div class="chron-note">Белуха — северная крыша Алтая, двуглавая и снежная. У её подножий цветут эдельвейс и горечавки, по моренам — родиола морозная, а в долине Аккема тянется брусничник.</div>
         </div>
         <div class="chron-page">
-          <img src="{{IMG:sk3}}" alt="Скетч тушью: серпантин Чике-Тамана">
-          <div class="chron-note">Чике-Таман — дороги, которые мы знаем наизусть…</div>
+          <img src="{{IMG:sk12}}" alt="Скетч тушью: перевал Кату-Ярык">
+          <div class="chron-note">Кату-Ярык — семь километров серпантина вниз, к Чулышману. На речных террасах — заросли облепихи, по тёплым склонам — душица и змеевик большого.</div>
         </div>
         <div class="chron-page">
-          <img src="{{IMG:sk4}}" alt="Скетч тушью: каменные грибы Алтая">
-          <div class="chron-note">Каменные грибы — здесь время идёт иначе…</div>
+          <img src="{{IMG:sk13}}" alt="Скетч тушью: Мультинские озёра">
+          <div class="chron-note">Мультинские озёра — три ступени к самому верхнему. По берегам — брусника и черника, у сырых кочек — багульник, выше по камням — родиола розовая.</div>
         </div>
         <div class="chron-page">
-          <img src="{{IMG:sk5}}" alt="Скетч тушью: цветущий маральник на склоне">
-          <div class="chron-note">Маральник цветёт — значит, весна пришла на склон…</div>
+          <img src="{{IMG:sk14}}" alt="Скетч тушью: Шавлинские озёра">
+          <div class="chron-note">Шавлинские озёра смотрят на трёхглавую Шавлу. Вокруг — кедры, на прибрежных лугах — золотой корень и левзея, а к июлю всё горит купальницами-огоньками.</div>
         </div>
         <div class="chron-page">
-          <img src="{{IMG:sk6}}" alt="Скетч тушью: горный водопад">
-          <div class="chron-note">Водопад — вода, которая поёт даже во сне…</div>
+          <img src="{{IMG:sk15}}" alt="Скетч тушью: Красные ворота">
+          <div class="chron-note">Красные ворота — узкий проход между рыжими скалами. На осыпях цветут горечавки и камнеломка, у самой дороги щёлокчет чабрец.</div>
         </div>
         <div class="chron-page">
-          <img src="{{IMG:sk7}}" alt="Скетч тушью: горное озеро и конь на берегу">
-          <div class="chron-note">Горное озеро — здесь даже кони пьют красоту…</div>
+          <img src="{{IMG:sk16}}" alt="Скетч тушью: озеро Ая">
+          <div class="chron-note">Озеро Ая — круглое, тёплое, спрятанное в лесу. По берегам — облепиха и шиповник, чуть выше — заросли иван-чая.</div>
         </div>
         <div class="chron-page">
-          <img src="{{IMG:sk8}}" alt="Скетч тушью: курганы в степи">
-          <div class="chron-note">Курганы — степь помнит своих богатырей…</div>
+          <img src="{{IMG:sk17}}" alt="Скетч тушью: Денисова пещера">
+          <div class="chron-note">Денисова пещера — здесь люди жили десятки тысяч лет. Вокруг — полынь и ковыль, по склонам — чабрец: он пахнет так же, как пах тогда.</div>
         </div>
         <div class="chron-page">
-          <img src="{{IMG:sk9}}" alt="Скетч тушью: старый кедр над озером">
-          <div class="chron-note">Старый кедр над водой — наш молчаливый дед…</div>
+          <img src="{{IMG:sk18}}" alt="Скетч тушью: плато Укок">
+          <div class="chron-note">Плато Укок — крыша мира, ветреная и молчаливая. Между курганами — горечавки и маки, у снежников — родиола холодная.</div>
         </div>
         <div class="chron-page">
-          <img src="{{IMG:sk10}}" alt="Скетч тушью: река в каменном каньоне">
-          <div class="chron-note">Каньон гудит, как варган, на всю долину…</div>
+          <img src="{{IMG:sk19}}" alt="Скетч тушью: слияние Чуи и Катуни">
+          <div class="chron-note">Место, где Чуя входит в Катунь, видно за версту. По террасам — иван-чай и зверобой, вдоль троп — подушечки тысячелистника.</div>
         </div>
       </div>
       <div class="chron-nav">
         <button id="chronPrev" type="button" aria-label="Предыдущий лист">←</button>
-        <span id="chronCount">лист 1 из 10</span>
+        <span id="chronCount">лист 1 из 19</span>
         <button id="chronNext" type="button" aria-label="Следующий лист">→</button>
       </div>
     </div>
@@ -249,6 +249,25 @@ h2 em{font-style:italic;color:var(--pine-600)}
       <figure class="know-frame reveal"><img src="{{IMG:pk6}}" alt="Тушь по пергаменту: взвешиваем травы на весах" data-full="{{IMG:pk6}}"><figcaption>точность — наша привычка</figcaption></figure>
       <figure class="know-frame reveal"><img src="{{IMG:pk7}}" alt="Тушь по пергаменту: пьём травяной чай вдвоём" data-full="{{IMG:pk7}}"><figcaption>и обязательно — чай</figcaption></figure>
       <figure class="know-frame reveal"><img src="{{IMG:pk8}}" alt="Тушь по пергаменту: собираем гербарий" data-full="{{IMG:pk8}}"><figcaption>гербарий — наш учебник</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec plants-sec" id="plants">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Растения</span>
+      <h2>Наши <em>травы</em></h2>
+      <p>Это те самые растения, которые мы встречаем в горах, кладём в сборы и знаем не по справочникам, а по собственным ладоням. Каждый рисунок — с натуры, из наших гербарных листов.</p>
+    </div>
+    <div class="plants-grid">
+      <figure class="plant-card reveal"><img src="{{IMG:pl_ivanchai}}" alt="Иван-чай, рисунок тушью"><figcaption><b>Иван-чай</b><span>Кипрей узколистный. Царский напиток алтайских склонов — цветёт всё лето вдоль Катуни.</span></figcaption></figure>
+      <figure class="plant-card reveal d1"><img src="{{IMG:pl_rodiola}}" alt="Золотой корень, рисунок тушью"><figcaption><b>Золотой корень</b><span>Родиола розовая. Живёт высоко, у самых снежников — мы поднимаемся к ней сами.</span></figcaption></figure>
+      <figure class="plant-card reveal d2"><img src="{{IMG:pl_chabrets}}" alt="Чабрец, рисунок тушью"><figcaption><b>Чабрец</b><span>Тимьян ползучий. Пахнет сильнее всех — коврики горных троп.</span></figcaption></figure>
+      <figure class="plant-card reveal d3"><img src="{{IMG:pl_brusnika}}" alt="Брусника, рисунок тушью"><figcaption><b>Брусника</b><span>Вечнозелёный полукустарничек кедровых лесов — лист собираем в августе.</span></figcaption></figure>
+      <figure class="plant-card reveal"><img src="{{IMG:pl_oblepiha}}" alt="Облепиха, рисунок тушью"><figcaption><b>Облепиха</b><span>Золотые ягоды на колючих ветках — по террасам Чулышмана и Катуни.</span></figcaption></figure>
+      <figure class="plant-card reveal d1"><img src="{{IMG:pl_dushitsa}}" alt="Душица, рисунок тушью"><figcaption><b>Душица</b><span>Орегано сибирских лугов — пряная душа горных сборов.</span></figcaption></figure>
+      <figure class="plant-card reveal d2"><img src="{{IMG:pl_zveroboy}}" alt="Зверобой, рисунок тушью"><figcaption><b>Зверобой</b><span>«Трава от девяноста девяти болезней» — собираем в разгар цветения.</span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -529,6 +548,16 @@ h2 em{font-style:italic;color:var(--pine-600)}
 @media (max-width:980px){.know-strip{grid-template-columns:1fr 1fr}}
 @media (max-width:540px){.know-strip{grid-template-columns:1fr}}
 
+.plants-sec{background:var(--cream)}
+.plants-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.plant-card{margin:0;background:#fffdf6;border-radius:16px;padding:18px 16px 20px;box-shadow:0 14px 34px rgba(23,58,52,.1);text-align:center;transition:transform .35s,box-shadow .35s}
+.plant-card:hover{transform:translateY(-8px) rotate(-.6deg);box-shadow:0 26px 54px rgba(23,58,52,.18)}
+.plant-card img{width:100%;height:190px;object-fit:contain;display:block}
+.plant-card figcaption b{display:block;font-family:'Caveat',cursive;font-size:1.55rem;color:var(--pine-900)}
+.plant-card figcaption span{display:block;font-size:.92rem;color:var(--ink-soft);line-height:1.5;margin-top:6px}
+@media (max-width:980px){.plants-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.plants-grid{grid-template-columns:1fr}}
+
 .modal{position:fixed;inset:0;z-index:200;background:rgba(18,46,42,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
 .modal.open{opacity:1;pointer-events:auto}
 .modal-box{position:relative;max-width:640px;width:100%;max-height:86vh;overflow:auto;background:linear-gradient(160deg,#f7f1e3,#efe6d0);border-radius:20px;padding:52px 48px 44px;box-shadow:0 40px 90px rgba(0,0,0,.45);transform:translateY(18px) scale(.97);transition:transform .35s}
@@ -588,10 +617,33 @@ slides.forEach(function(_,i){
   dotsWrap.appendChild(b);
 });
 var dots=dotsWrap.querySelectorAll('button');
+var heroTitle=document.getElementById('heroTitle'),heroText=document.getElementById('heroText');
+var heroCopy=[
+  {t:'Мы знаем травы <em>не по каталогам</em>',d:'Собирали, изучали и применяем их в фитотерапии больше 15 лет. Теперь составляем сборы и делимся ими с вами.'},
+  {t:'Кедры помнят <em>наши тропы</em>',d:'Вдоль Телецкого озера мы учились видеть растения в их доме — у воды, в тени, на скалах.'},
+  {t:'Каждое растение — <em>знакомое</em>',d:'Мы проходим долины и распадки, узнаём травы по запаху, листьям и местам, где они любят расти.'},
+  {t:'Дороги, которые <em>знаем наизусть</em>',d:'Перевалы и серпантины Горного Алтая — наш рабочий кабинет под открытым небом.'},
+  {t:'Горы <em>разных цветов</em>',d:'Марсианские пейзажи Кызыл-Чина — ещё один дом редких алтайских трав.'},
+  {t:'Там, где <em>вода поёт</em>',d:'У водопадов и родников — свои растения: мхи, купальницы, папоротник. Мы бываем здесь в каждый сезон.'},
+  {t:'История на камне — <em>история в травах</em>',d:'Тысячи лет люди Алтая живут среди этих растений — и мы продолжаем эту традицию.'},
+  {t:'Степь <em>помнит всё</em>',d:'Ковыль, полынь, чабрец — скромные травы с сильным характером. Как и всё на Алтае.'}
+];
+var heroIdx=0,heroBusy=false;
+function heroSwap(n){
+  if(heroBusy)return;heroBusy=true;
+  heroTitle.classList.add('hero-fade');heroText.classList.add('hero-fade');
+  setTimeout(function(){
+    var c=heroCopy[n];
+    heroTitle.innerHTML=c.t;heroText.textContent=c.d;
+    heroTitle.classList.remove('hero-fade');heroText.classList.remove('hero-fade');
+    heroBusy=false;
+  },460);
+}
 function go(n){
   slides[cur].classList.remove('on');dots[cur].classList.remove('on');
   cur=(n+slides.length)%slides.length;
   slides[cur].classList.add('on');dots[cur].classList.add('on');
+  heroSwap(cur);
 }
 function restart(){clearInterval(timer);timer=setInterval(function(){go(cur+1);},6000);}
 restart();
