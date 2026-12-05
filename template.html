@@ -485,7 +485,11 @@ h2 em{font-style:italic;color:var(--pine-600)}
 .modal-x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(23,58,52,.12);color:#3d3223;font-size:1rem;cursor:pointer;transition:background .3s}
 .modal-x:hover{background:rgba(23,58,52,.24)}
 @media (max-width:560px){.modal-box{padding:44px 26px 32px}}
+.legend-face{display:block;width:140px;height:140px;object-fit:cover;object-position:top;margin:0 auto 10px;border-radius:50%;box-shadow:0 10px 26px rgba(23,58,52,.22);animation:elderbob 5s ease-in-out infinite}
+@keyframes elderbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
 .altai-box h3{font-family:'Caveat',cursive;font-size:2.4rem}
+.poem-video-wrap{margin:4px 0 20px}
+.poem-video{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.25);background:#122e2a}
 .poem p{font-family:'Caveat',cursive;font-size:1.45rem;line-height:1.45;color:#3d3223;margin-bottom:16px}
 .poem-author{text-align:right;color:var(--amber-deep)!important;font-weight:700}
 
@@ -546,16 +550,19 @@ function chronRestart(){clearInterval(chronTimer);chronTimer=setInterval(functio
 document.getElementById('chronNext').addEventListener('click',function(){showPage(cpi+1);chronRestart();});
 document.getElementById('chronPrev').addEventListener('click',function(){showPage(cpi-1);chronRestart();});
 var lm=document.getElementById('legendModal');
-document.getElementById('legendBtn').addEventListener('click',function(){lm.classList.add('open');lm.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
-function legendCloseFn(){lm.classList.remove('open');lm.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-document.getElementById('legendClose').addEventListener('click',legendCloseFn);
-lm.addEventListener('click',function(e){if(e.target===lm)legendCloseFn();});
 var am=document.getElementById('altaiModal');
-document.getElementById('altaiBtn').addEventListener('click',function(){am.classList.add('open');am.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
-function altaiCloseFn(){am.classList.remove('open');am.setAttribute('aria-hidden','true');document.body.style.overflow='';}
-document.getElementById('altaiClose').addEventListener('click',altaiCloseFn);
-am.addEventListener('click',function(e){if(e.target===am)altaiCloseFn();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&(lm.classList.contains('open')||am.classList.contains('open'))){legendCloseFn();altaiCloseFn();}});
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('#legendBtn,#altaiBtn'):null;
+  if(!t)return;
+  var m=t.id==='legendBtn'?lm:am;
+  m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+});
+function closeModals(){lm.classList.remove('open');lm.setAttribute('aria-hidden','true');am.classList.remove('open');am.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.getElementById('legendClose').addEventListener('click',closeModals);
+document.getElementById('altaiClose').addEventListener('click',closeModals);
+lm.addEventListener('click',function(e){if(e.target===lm)closeModals();});
+am.addEventListener('click',function(e){if(e.target===am)closeModals();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModals();});
 var io=new IntersectionObserver(function(es){
   es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
 },{threshold:.12});
