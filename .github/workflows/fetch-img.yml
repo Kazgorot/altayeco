@@ -1,10 +1,7 @@
 name: fetch-img
 on:
-  workflow_dispatch:
-    inputs:
-      files:
-        description: 'JSON array [{"name":"file.jpg","url":"https://..."}]'
-        required: true
+  push:
+    paths: ['_fetch/queue.json']
 permissions:
   contents: write
 jobs:
@@ -13,12 +10,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Download files
-        env:
-          FILES: ${{ github.event.inputs.files }}
         run: |
-          echo "$FILES" | python3 -c '
-          import json,sys,urllib.request,os
-          items=json.load(sys.stdin)
+          python3 -c '
+          import json,urllib.request,os
+          items=json.load(open("_fetch/queue.json"))
           for it in items:
               req=urllib.request.Request(it["url"], headers={"User-Agent":"fetch-img"})
               data=urllib.request.urlopen(req, timeout=120).read()
