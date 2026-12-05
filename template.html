@@ -70,10 +70,10 @@ h2 em{font-style:italic;color:var(--pine-600)}
 #heroTitle,#heroText{transition:opacity .45s ease}
 .hero-fade{opacity:0}
 
-#legendBtn{display:inline-flex;align-items:center;gap:9px;padding:9px 20px 10px;border:1px solid rgba(52,48,42,.6);border-radius:14px 10px 16px 9px / 10px 16px 9px 15px;background:linear-gradient(160deg,#a09a90,#7f786d 55%,#6b655b);color:#f6f1e6;font-family:'Manrope',sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.05em;text-shadow:0 -1px 0 rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 5px rgba(0,0,0,.32),0 6px 16px rgba(18,46,42,.38);cursor:pointer;transition:transform .3s,filter .3s,box-shadow .3s}
-#legendBtn svg{width:20px;height:20px;flex:none;color:#f6f1e6}
+#legendBtn{display:inline-flex;align-items:center;gap:7px;padding:8px 13px 9px;border:1px solid rgba(52,48,42,.6);border-radius:12px 9px 14px 8px / 9px 14px 8px 13px;background:linear-gradient(160deg,#a09a90,#7f786d 55%,#6b655b);color:#f6f1e6;font-family:'Manrope',sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.03em;text-shadow:0 -1px 0 rgba(0,0,0,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 5px rgba(0,0,0,.32),0 6px 16px rgba(18,46,42,.38);cursor:pointer;transition:transform .3s,filter .3s,box-shadow .3s}
+#legendBtn svg{width:17px;height:17px;flex:none;color:#f6f1e6}
 #legendBtn:hover{transform:translateY(-2px);filter:brightness(1.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -2px 5px rgba(0,0,0,.32),0 10px 24px rgba(18,46,42,.5)}
-@media (max-width:860px){#legendBtn{padding:7px 15px 8px;font-size:.86rem}#legendBtn svg{width:17px;height:17px}}
+@media (max-width:860px){#legendBtn{padding:6px 11px 7px;font-size:.84rem}#legendBtn svg{width:15px;height:15px}}
 
 .video-wrap{border-radius:30px;overflow:hidden;box-shadow:0 34px 80px rgba(23,58,52,.25);line-height:0}
 .video-wrap video{width:100%;height:auto;display:block;object-fit:cover}
@@ -264,7 +264,7 @@ h2 em{font-style:italic;color:var(--pine-600)}
       <p>Это те самые растения, которые мы встречаем в горах, кладём в сборы и знаем не по справочникам, а по собственным ладоням. Каждый рисунок — с натуры, из наших гербарных листов.</p>
     </div>
     <div class="alt-map reveal">
-      <img class="alt-map-bg" src="{{IMG:map_bg}}" alt="Карта Горного Алтая, рисунок тушью и сепией">
+      <img class="alt-map-bg" src="{{IMG:map_alt}}" alt="Карта Горного Алтая, рисунок сепией без фона">
       <button class="map-pin on" type="button" style="left:40%;top:42%" data-plant="ivanchai" aria-label="Иван-чай — долина Катуни"></button>
       <button class="map-pin" type="button" style="left:52%;top:16%" data-plant="rodiola" aria-label="Золотой корень — высогорья Белухи"></button>
       <button class="map-pin" type="button" style="left:71%;top:38%" data-plant="chabrets" aria-label="Чабрец — склоны Чике-Тамана"></button>
@@ -289,6 +289,28 @@ h2 em{font-style:italic;color:var(--pine-600)}
       <img id="plimg_dushitsa" src="{{IMG:pl_dushitsa}}" alt="">
       <img id="plimg_zveroboy" src="{{IMG:pl_zveroboy}}" alt="">
     </div>
+  </div>
+</section>
+
+<section class="sec cal-sec" id="calendar">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Календарь</span>
+      <h2>Год <em>травника</em></h2>
+      <p>Алтай диктует сроки: у каждого растения — своё время. Двенадцать месяцев нашей полевой жизни: что цветёт, что собираем, когда варим.</p>
+    </div>
+    <div class="cal-strip reveal" id="calStrip"></div>
+  </div>
+</section>
+
+<section class="sec quiz-sec" id="quiz">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Гербарий-квиз</span>
+      <h2>Узнай <em>растение</em></h2>
+      <p>Семь трав с нашей карты. Рисунки — из наших полевых гербарных листов. Угадаете все?</p>
+    </div>
+    <div class="quiz-box reveal" id="quizBox"></div>
   </div>
 </section>
 
@@ -575,8 +597,8 @@ h2 em{font-style:italic;color:var(--pine-600)}
 @media (max-width:540px){.know-strip{grid-template-columns:1fr}}
 
 .plants-sec{background:var(--cream)}
-.alt-map{position:relative;margin:44px auto 0;max-width:1000px;border-radius:20px;overflow:hidden;box-shadow:0 26px 60px rgba(23,58,52,.18);line-height:0}
-.alt-map-bg{width:100%;display:block}
+.alt-map{position:relative;margin:44px auto 0;max-width:1000px;line-height:0}
+.alt-map-bg{width:100%;display:block;filter:drop-shadow(0 26px 50px rgba(23,58,52,.16))}
 .map-pin{position:absolute;width:26px;height:26px;transform:translate(-50%,-50%);border-radius:50%;background:var(--pine);border:2px solid #fffdf6;box-shadow:0 4px 12px rgba(18,46,42,.45);cursor:pointer;padding:0;transition:transform .25s,background .25s;z-index:2}
 .map-pin::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(46,107,94,.55);animation:pinPulse 2.4s ease-out infinite}
 .map-pin:hover,.map-pin.on{transform:translate(-50%,-50%) scale(1.3);background:var(--amber-deep)}
@@ -591,6 +613,50 @@ h2 em{font-style:italic;color:var(--pine-600)}
 #mapPanel{transition:opacity .3s}
 #mapPanel.swap{opacity:0}
 @media (max-width:640px){.map-panel{padding:16px 18px;gap:14px}.map-panel img{width:104px;height:84px}.map-panel b{font-size:1.25rem}.map-panel p{font-size:.9rem}}
+
+.cal-sec{background:var(--cream-2)}
+.cal-strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(126px,1fr);gap:12px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:thin}
+.cal-card{background:#fffdf6;border-radius:14px;padding:14px 13px 15px;box-shadow:0 12px 30px rgba(23,58,52,.09);border-top:4px solid rgba(46,107,94,.18);opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s,border-color .4s}
+.cal-strip.on .cal-card{opacity:1;transform:none}
+.cal-card.on{border-top-color:var(--amber)}
+.cal-m{font-family:'Caveat',cursive;font-size:1.35rem;color:var(--pine);display:block}
+.cal-card.on .cal-m{color:var(--amber-deep)}
+.cal-t{font-size:.82rem;color:var(--ink-soft);line-height:1.45;display:block;margin-top:4px}
+.cal-badge{display:inline-block;margin-top:9px;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:3px 8px;border-radius:20px;background:rgba(46,107,94,.1);color:var(--pine)}
+.cal-card.on .cal-badge{background:rgba(232,161,61,.18);color:var(--amber-deep)}
+.cal-card:nth-child(1){transition-delay:.02s}.cal-card:nth-child(2){transition-delay:.07s}.cal-card:nth-child(3){transition-delay:.12s}.cal-card:nth-child(4){transition-delay:.17s}.cal-card:nth-child(5){transition-delay:.22s}.cal-card:nth-child(6){transition-delay:.27s}.cal-card:nth-child(7){transition-delay:.32s}.cal-card:nth-child(8){transition-delay:.37s}.cal-card:nth-child(9){transition-delay:.42s}.cal-card:nth-child(10){transition-delay:.47s}.cal-card:nth-child(11){transition-delay:.52s}.cal-card:nth-child(12){transition-delay:.57s}
+@media (max-width:760px){.cal-strip{grid-auto-columns:138px}}
+
+.quiz-sec{background:var(--cream)}
+.quiz-box{max-width:760px;margin:0 auto;background:#fffdf6;border-radius:22px;padding:30px 34px 28px;box-shadow:0 22px 54px rgba(23,58,52,.13);position:relative}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.quiz-step{font-family:'Caveat',cursive;font-size:1.45rem;color:var(--amber-deep)}
+.quiz-dots{display:flex;gap:6px}
+.quiz-dots i{width:8px;height:8px;border-radius:50%;background:rgba(46,107,94,.2)}
+.quiz-dots i.done{background:var(--pine)}
+.quiz-dots i.cur{background:var(--amber)}
+.quiz-main{display:flex;gap:26px;align-items:center}
+.quiz-art{width:180px;height:150px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--cream-2);border-radius:16px;padding:10px}
+.quiz-art img{max-width:100%;max-height:100%;object-fit:contain;transition:opacity .25s,transform .25s}
+.quiz-art.swap img{opacity:0;transform:scale(.92)}
+.quiz-q{font-size:1.05rem;color:var(--ink-soft);margin-bottom:14px}
+.quiz-opts{display:flex;flex-direction:column;gap:9px}
+.quiz-opt{text-align:left;font-family:'Manrope',sans-serif;font-size:.98rem;font-weight:600;color:var(--ink);background:var(--cream-2);border:2px solid transparent;border-radius:12px;padding:11px 16px;cursor:pointer;transition:border-color .25s,background .25s,transform .15s}
+.quiz-opt:hover{border-color:var(--pine);transform:translateX(4px)}
+.quiz-opt.ok{border-color:#3d8b5f;background:rgba(61,139,95,.14);color:#256b47}
+.quiz-opt.bad{border-color:#c0563d;background:rgba(192,86,61,.1);color:#8f3c28;animation:quizshake .4s}
+@keyframes quizshake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.quiz-fact{display:none;margin-top:16px;padding:13px 16px;border-radius:12px;background:rgba(46,107,94,.08);color:var(--ink-soft);font-size:.93rem;line-height:1.55}
+.quiz-fact.show{display:block;animation:fadeup .45s}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.quiz-next{margin-top:16px;display:none}
+.quiz-next.show{display:inline-block}
+.quiz-next{font-family:'Manrope',sans-serif;font-weight:700;font-size:.95rem;padding:12px 26px;border-radius:100px;border:none;cursor:pointer;background:linear-gradient(160deg,#efb04e,var(--amber-deep));color:#fff;box-shadow:0 10px 24px rgba(192,127,31,.35);transition:transform .25s,box-shadow .25s}
+.quiz-next:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(192,127,31,.45)}
+.quiz-final{text-align:center;padding:26px 10px 10px}
+.quiz-final b{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--pine-900);display:block;margin-bottom:8px}
+.quiz-final p{color:var(--ink-soft);margin-bottom:18px}
+@media (max-width:640px){.quiz-box{padding:22px 18px}.quiz-main{flex-direction:column;align-items:stretch}.quiz-art{width:100%;height:170px}}
 
 .modal{position:fixed;inset:0;z-index:200;background:rgba(18,46,42,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
 .modal.open{opacity:1;pointer-events:auto}
@@ -609,7 +675,7 @@ h2 em{font-style:italic;color:var(--pine-600)}
 @keyframes elderbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
 .altai-box h3{font-family:'Caveat',cursive;font-size:2.4rem}
 .poem-video-wrap{margin:4px 0 20px}
-.poem-video{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.25);background:#f4eddb}
+.poem-video{width:100%;aspect-ratio:16/9;display:block;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.25);background:linear-gradient(160deg,#f7f1e3,#efe6d0)}
 .poem p{font-family:'Caveat',cursive;font-size:1.45rem;line-height:1.45;color:#3d3223;margin-bottom:16px}
 .poem-author{text-align:right;color:var(--amber-deep)!important;font-weight:700}
 
@@ -716,6 +782,80 @@ function pickPlant(key,pin){
   setTimeout(function(){mapPanel.classList.remove('swap');},280);
 }
 pins.forEach(function(pin){pin.addEventListener('click',function(){pickPlant(pin.dataset.plant,pin);});});
+
+var calData=[
+{m:'\u042f\u043d\u0432\u0430\u0440\u044c',t:'\u0413\u043b\u0443\u0431\u043e\u043a\u0438\u0439 \u043f\u043e\u043a\u043e\u0439. \u041a\u043e\u0440\u0430 \u0438 \u0442\u0440\u0430\u0432\u044b \u0434\u043e\u0441\u0443\u0448\u0438\u0432\u0430\u044e\u0442\u0441\u044f \u0432 \u0441\u0443\u043d\u0434\u0443\u043a\u0430\u0445, \u0437\u0430\u0432\u0430\u0440\u0438\u0432\u0430\u0435\u043c \u0442\u043e, \u0447\u0442\u043e \u0441\u043e\u0431\u0440\u0430\u043b\u0438.',on:0},
+{m:'\u0424\u0435\u0432\u0440\u0430\u043b\u044c',t:'\u0412\u0435\u0440\u0448\u0438\u043d\u044b \u0432 \u0441\u043d\u0435\u0433\u0443. \u041f\u0435\u0440\u0435\u0431\u0438\u0440\u0430\u0435\u043c \u0433\u0435\u0440\u0431\u0430\u0440\u0438\u0439, \u043e\u0442\u043c\u0435\u0447\u0430\u0435\u043c \u043d\u043e\u0432\u044b\u0435 \u043f\u043e\u043b\u044f\u043d\u044b \u043d\u0430 \u043a\u0430\u0440\u0442\u0435.',on:0},
+{m:'\u041c\u0430\u0440\u0442',t:'\u0421\u043e\u043b\u043d\u0446\u0435 \u0432\u044b\u0448\u0435. \u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u043c\u0435\u0441\u0442\u0430 \u0441\u0431\u043e\u0440\u0430 \u043f\u043e\u0441\u043b\u0435 \u0437\u0438\u043c\u044b, \u0433\u043e\u0442\u043e\u0432\u0438\u043c \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u044b.',on:0},
+{m:'\u0410\u043f\u0440\u0435\u043b\u044c',t:'\u0421\u043e\u043a\u043e\u0434\u0432\u0438\u0436\u0435\u043d\u0438\u0435 \u2014 \u0432\u0440\u0435\u043c\u044f \u043a\u043e\u0440\u044b \u043e\u0441\u0438\u043d\u044b. \u0421\u043d\u0438\u043c\u0430\u0435\u043c \u043a\u043e\u0440\u0443 \u0443\u0437\u043a\u0438\u043c\u0438 \u043b\u0435\u043d\u0442\u0430\u043c\u0438.',on:1},
+{m:'\u041c\u0430\u0439',t:'\u041f\u0435\u0440\u0432\u0430\u044f \u0437\u0435\u043b\u0435\u043d\u044c. \u0411\u0440\u0443\u0441\u043d\u0438\u0447\u043d\u044b\u0439 \u043b\u0438\u0441\u0442 \u2014 \u043c\u043e\u043b\u043e\u0434\u043e\u0439, \u0441\u0430\u043c\u044b\u0439 \u043d\u0435\u0436\u043d\u044b\u0439.',on:1},
+{m:'\u0418\u044e\u043d\u044c',t:'\u0426\u0432\u0435\u0442\u0443\u0442 \u0447\u0430\u0431\u0440\u0435\u0446 \u0438 \u0434\u0443\u0448\u0438\u0446\u0430. \u0421\u043a\u043b\u043e\u043d\u044b \u0427\u0438\u043a\u0435-\u0422\u0430\u043c\u0430\u043d\u0430 \u043f\u0430\u0445\u043d\u0443\u0442 \u043d\u0430 \u0432\u0441\u044e \u0434\u043e\u043b\u0438\u043d\u0443.',on:1},
+{m:'\u0418\u044e\u043b\u044c',t:'\u041f\u0438\u043a \u043b\u0435\u0442\u0430: \u0438\u0432\u0430\u043d-\u0447\u0430\u0439 \u0438 \u0437\u0432\u0435\u0440\u043e\u0431\u043e\u0439. \u0420\u0435\u043c\u0435\u043c \u0441 \u0443\u0442\u0440\u0430, \u043f\u043e\u043a\u0430 \u0440\u043e\u0441\u0430.',on:1},
+{m:'\u0410\u0432\u0433\u0443\u0441\u0442',t:'\u0418\u0432\u0430\u043d-\u0447\u0430\u0439 \u0432\u0442\u043e\u0440\u043e\u0439 \u0432\u043e\u043b\u043d\u043e\u0439, \u043b\u0438\u0441\u0442 \u0431\u0440\u0443\u0441\u043d\u0438\u043a\u0438. \u0412 \u0432\u044b\u0441\u043e\u043a\u043e\u0433\u043e\u0440\u044c\u044f\u0445 \u2014 \u0432\u0440\u0435\u043c\u044f \u0437\u043e\u043b\u043e\u0442\u043e\u0433\u043e \u043a\u043e\u0440\u043d\u044f.',on:1},
+{m:'\u0421\u0435\u043d\u0442\u044f\u0431\u0440\u044c',t:'\u042f\u0433\u043e\u0434\u044b: \u0431\u0440\u0443\u0441\u043d\u0438\u043a\u0430 \u0432 \u043a\u0435\u0434\u0440\u043e\u0432\u043d\u0438\u043a\u0430\u0445, \u043d\u0430\u0447\u0430\u043b\u043e \u043e\u0431\u043b\u0435\u043f\u0438\u0445\u0438.',on:1},
+{m:'\u041e\u043a\u0442\u044f\u0431\u0440\u044c',t:'\u041e\u0431\u043b\u0435\u043f\u0438\u0445\u0430 \u0432 \u0441\u0430\u043c\u044b\u0445 \u0441\u043f\u0435\u043b\u044b\u0445 \u044f\u0433\u043e\u0434\u0430\u0445. \u041f\u043e\u0441\u043b\u0435\u0434\u043d\u0438\u0435 \u0442\u0451\u043f\u043b\u044b\u0435 \u0434\u043d\u0438 \u0432 \u0433\u043e\u0440\u0430\u0445.',on:1},
+{m:'\u041d\u043e\u044f\u0431\u0440\u044c',t:'\u041f\u043e\u043c\u043e\u043b \u0438 \u0432\u0435\u0441\u043e\u0432\u043a\u0430. \u041a\u0440\u0438\u043e\u043f\u043e\u043c\u043e\u043b \u043c\u0430\u043b\u044b\u0445 \u043f\u0430\u0440\u0442\u0438\u0439, \u0444\u0430\u0441\u043e\u0432\u043a\u0430.',on:0},
+{m:'\u0414\u0435\u043a\u0430\u0431\u0440\u044c',t:'\u0427\u0430\u0435\u043f\u0438\u0442\u0438\u044f \u0438 \u043f\u043b\u0430\u043d\u044b. \u0413\u0435\u0440\u0431\u0430\u0440\u0438\u0439 \u043d\u0430 \u0441\u0442\u0435\u043d\u0435, \u043d\u0430 \u043a\u0430\u0440\u0442\u0435 \u2014 \u043d\u043e\u0432\u044b\u0435 \u043c\u0430\u0440\u0448\u0440\u0443\u0442\u044b.',on:0}
+];
+var calStrip=document.getElementById('calStrip');
+calData.forEach(function(c){
+  var el=document.createElement('div');
+  el.className='cal-card'+(c.on?' on':'');
+  el.innerHTML='<span class="cal-m">'+c.m+'</span><span class="cal-t">'+c.t+'</span><span class="cal-badge"></span>';
+  el.querySelector('.cal-badge').textContent=c.on?'\u0441\u0431\u043e\u0440':'\u0437\u0438\u043c\u0430 \u0438 \u043f\u043e\u043c\u043e\u043b';
+  calStrip.appendChild(el);
+});
+
+var quizData=[
+{key:'ivanchai',opts:['\u0418\u0432\u0430\u043d-\u0447\u0430\u0439','\u0414\u0443\u0448\u0438\u0446\u0430','\u0417\u0432\u0435\u0440\u043e\u0431\u043e\u0439'],f:'\u041a\u0438\u043f\u0440\u0435\u0439 \u0443\u0437\u043a\u043e\u043b\u0438\u0441\u0442\u043d\u044b\u0439 \u2014 \u0446\u0430\u0440\u0441\u043a\u0438\u0439 \u043d\u0430\u043f\u0438\u0442\u043e\u043a \u0430\u043b\u0442\u0430\u0439\u0441\u043a\u0438\u0445 \u0441\u043a\u043b\u043e\u043d\u043e\u0432, \u0446\u0432\u0435\u0442\u0451\u0442 \u0432\u0434\u043e\u043b\u044c \u041a\u0430\u0442\u0443\u043d\u0438 \u0432\u0441\u0451 \u043b\u0435\u0442\u043e.'},
+{key:'zveroboy',opts:['\u0417\u0432\u0435\u0440\u043e\u0431\u043e\u0439','\u0427\u0430\u0431\u0440\u0435\u0446','\u0418\u0432\u0430\u043d-\u0447\u0430\u0439'],f:'\u0417\u0432\u0435\u0440\u043e\u0431\u043e\u0439 \u043f\u0440\u043e\u0434\u044b\u0440\u044f\u0432\u043b\u0435\u043d\u043d\u044b\u0439 \u2014 \u043d\u0430 \u043b\u0438\u0441\u0442\u0435 \u043c\u0435\u043b\u043a\u0438\u0435 \u043f\u0440\u043e\u0437\u0440\u0430\u0447\u043d\u044b\u0435 \u0442\u043e\u0447\u043a\u0438-\u0436\u0451\u043b\u0435\u0437\u043a\u0438, \u043e\u043f\u0443\u0448\u043a\u0438 \u0423\u0439\u043c\u043e\u043d\u0441\u043a\u043e\u0439 \u0434\u043e\u043b\u0438\u043d\u044b.'},
+{key:'chabrets',opts:['\u0427\u0430\u0431\u0440\u0435\u0446','\u0411\u0440\u0443\u0441\u043d\u0438\u043a\u0430','\u0414\u0443\u0448\u0438\u0446\u0430'],f:'\u0427\u0430\u0431\u0440\u0435\u0446 \u043f\u043e\u043b\u0437\u0443\u0447\u0438\u0439 \u0441\u0442\u0435\u043b\u0435\u0442\u0441\u044f \u043f\u043e\u043b\u0443\u0448\u043a\u0430\u043c\u0438 \u043f\u043e \u043a\u0430\u043c\u043d\u044f\u043c \u0427\u0438\u043a\u0435-\u0422\u0430\u043c\u0430\u043d\u0430 \u0438 \u043f\u0430\u0445\u043d\u0435\u0442 \u0441\u0438\u043b\u044c\u043d\u0435\u0435 \u0432\u0441\u0435\u0445 \u043d\u0430 \u0441\u043e\u043b\u043d\u0446\u0435.'},
+{key:'brusnika',opts:['\u0411\u0440\u0443\u0441\u043d\u0438\u043a\u0430','\u041e\u0431\u043b\u0435\u043f\u0438\u0445\u0430','\u0420\u043e\u0434\u0438\u043e\u043b\u0430'],f:'\u0411\u0440\u0443\u0441\u043d\u0438\u043a\u0430 \u043b\u044e\u0431\u0438\u0442 \u043a\u0435\u0434\u0440\u043e\u0432\u043d\u0438\u043a\u0438 \u0432\u043e\u043a\u0440\u0443\u0433 \u0422\u0435\u043b\u0435\u0446\u043a\u043e\u0433\u043e \u043e\u0437\u0435\u0440\u0430: \u0433\u043b\u044f\u043d\u0446\u0435\u0432\u044b\u0435 \u043b\u0438\u0441\u0442\u044c\u044f \u0437\u0438\u043c\u0443\u044e\u0449\u0438\u0435.'},
+{key:'oblepiha',opts:['\u041e\u0431\u043b\u0435\u043f\u0438\u0445\u0430','\u0418\u0432\u0430\u043d-\u0447\u0430\u0439','\u0414\u0443\u0448\u0438\u0446\u0430'],f:'\u041e\u0431\u043b\u0435\u043f\u0438\u0445\u0430 \u043a\u0440\u0443\u0448\u0438\u043d\u043e\u0432\u0438\u0434\u043d\u0430\u044f \u2014 \u0435\u0451 \u0441\u0435\u0440\u0435\u0431\u0440\u0438\u0441\u0442\u044b\u0435 \u0432\u0435\u0442\u043a\u0438 \u0440\u0430\u0441\u0442\u0443\u0442 \u043d\u0430 \u0442\u0435\u0440\u0440\u0430\u0441\u0430\u0445 \u0427\u0443\u043b\u044b\u0448\u043c\u0430\u043d\u0430.'},
+{key:'dushitsa',opts:['\u0414\u0443\u0448\u0438\u0446\u0430','\u0427\u0430\u0431\u0440\u0435\u0446','\u0417\u0432\u0435\u0440\u043e\u0431\u043e\u0439'],f:'\u0414\u0443\u0448\u0438\u0446\u0430 \u043e\u0431\u044b\u043a\u043d\u043e\u0432\u0435\u043d\u043d\u0430\u044f \u2014 \u043c\u0430\u0442\u0435\u0440\u0438\u043d\u043a\u0430, \u043b\u0443\u0433\u0430 \u041c\u0443\u043b\u044c\u0442\u0438\u043d\u0441\u043a\u0438\u0445 \u043e\u0437\u0451\u0440 \u0441\u0438\u0440\u043e\u0432\u0430\u044e\u0442 \u0435\u044e \u0432 \u0438\u044e\u043b\u0435.'},
+{key:'rodiola',opts:['\u0420\u043e\u0434\u0438\u043e\u043b\u0430 \u0440\u043e\u0437\u043e\u0432\u0430\u044f','\u0411\u0440\u0443\u0441\u043d\u0438\u043a\u0430','\u041e\u0431\u043b\u0435\u043f\u0438\u0445\u0430'],f:'\u0417\u043e\u043b\u043e\u0442\u043e\u0439 \u043a\u043e\u0440\u0435\u043d\u044c \u0440\u0430\u0441\u0442\u0451\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0432 \u0432\u044b\u0441\u043e\u043a\u043e\u0433\u043e\u0440\u044c\u044f\u0445 \u2014 \u0443 \u0441\u0430\u043c\u043e\u0439 \u0411\u0435\u043b\u0443\u0445\u0438.'}
+];
+var qb=document.getElementById('quizBox');
+var qi=0,qscore=0,qanswered=false;
+function quizRender(){
+  qanswered=false;
+  var q=quizData[qi];
+  var srcEl=document.getElementById('plimg_'+q.key);
+  var opts=q.opts.slice();
+  for(var i=opts.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=opts[i];opts[i]=opts[j];opts[j]=tmp;}
+  var dots='';
+  quizData.forEach(function(_,k){dots+='<i class="'+(k<qi?'done':(k===qi?'cur':''))+'"></i>';});
+  qb.innerHTML='<div class="quiz-top"><span class="quiz-step">\u0412\u043e\u043f\u0440\u043e\u0441 '+(qi+1)+' \u0438\u0437 '+quizData.length+'</span><span class="quiz-dots">'+dots+'</span></div>'+
+  '<div class="quiz-main"><div class="quiz-art"><img alt="\u0420\u0430\u0441\u0442\u0435\u043d\u0438\u0435 \u2014 \u0443\u0433\u0430\u0434\u0430\u0439\u0442\u0435" src="'+(srcEl?srcEl.src:'')+'"></div>'+
+  '<div class="quiz-body"><p class="quiz-q">\u041a\u0442\u043e \u044d\u0442\u043e \u043d\u0430 \u043d\u0430\u0448\u0435\u043c \u0433\u0435\u0440\u0431\u0430\u0440\u043d\u043e\u043c \u043b\u0438\u0441\u0442\u0435?</p><div class="quiz-opts">'+
+  opts.map(function(o){return '<button type="button" class="quiz-opt">'+o+'</button>';}).join('')+
+  '</div><p class="quiz-fact" id="quizFact"></p><button type="button" class="quiz-next" id="quizNext">\u0414\u0430\u043b\u044c\u0448\u0435 \u2192</button></div></div>';
+  Array.prototype.forEach.call(qb.querySelectorAll('.quiz-opt'),function(b){b.addEventListener('click',function(){quizAnswer(b);});});
+  qb.querySelector('#quizNext').addEventListener('click',quizNext);
+}
+function quizAnswer(btn){
+  if(qanswered)return;qanswered=true;
+  var q=quizData[qi];
+  var nameEl=document.getElementById('plimg_'+q.key);
+  var right=q.opts[0];
+  Array.prototype.forEach.call(qb.querySelectorAll('.quiz-opt'),function(b){
+    if(b.textContent===right)b.classList.add('ok');
+    else if(b===btn)b.classList.add('bad');
+    b.disabled=true;
+  });
+  if(btn.textContent===right)qscore++;
+  var fact=document.getElementById('quizFact');
+  fact.textContent=(btn.textContent===right?'\u2714 \u0412\u0435\u0440\u043d\u043e! ':'\u2014 \u042d\u0442\u043e ')+right+'. '+q.f;
+  fact.classList.add('show');
+  var nx=document.getElementById('quizNext');nx.classList.add('show');nx.textContent=qi===quizData.length-1?'\u0418\u0442\u043e\u0433':'\u0414\u0430\u043b\u044c\u0448\u0435 \u2192';
+}
+function quizNext(){
+  if(qi<quizData.length-1){qi++;quizRender();return;}
+  var word=qscore===quizData.length?'\u041d\u0430\u0441\u0442\u043e\u044f\u0449\u0438\u0439 \u0442\u0440\u0430\u0432\u043d\u0438\u043a!':(qscore>=4?'\u041e\u0442\u043b\u0438\u0447\u043d\u0430\u044f \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c':'\u0417\u043d\u0430\u0447\u0438\u0442, \u043d\u0430\u0434\u043e \u0432 \u0433\u043e\u0440\u044b!');
+  qb.innerHTML='<div class="quiz-final"><b>'+qscore+' \u0438\u0437 '+quizData.length+'</b><p>'+word+'</p><button type="button" class="quiz-next show" id="quizAgain">\u041f\u0440\u043e\u0439\u0442\u0438 \u0435\u0449\u0451 \u0440\u0430\u0437</button></div>';
+  qb.querySelector('#quizAgain').addEventListener('click',function(){qi=0;qscore=0;quizRender();});
+}
+if(qb)quizRender();
 var lm=document.getElementById('legendModal');
 var am=document.getElementById('altaiModal');
 document.addEventListener('click',function(e){
