@@ -70,7 +70,7 @@ h2 em{font-style:italic;color:var(--pine-600)}
 .hero-dots button.on{background:var(--amber)}
 @media (max-width:720px){.hero-dots{display:none}}
 
-#legendBtn{position:absolute;right:20%;bottom:37%;width:112px;height:112px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f4bd6b,var(--amber) 55%,var(--amber-deep));color:#fffdf6;font-family:'Caveat',cursive;font-weight:700;font-size:1.5rem;line-height:1;box-shadow:0 14px 34px rgba(192,127,31,.5);animation:legendPulse 2.2s ease-in-out infinite}
+#legendBtn{position:absolute;right:5%;bottom:calc(11vh + 190px);width:84px;height:84px;padding:0;border-radius:50%;background:radial-gradient(circle at 32% 28%,#f4bd6b,var(--amber) 55%,var(--amber-deep));color:#fffdf6;font-family:'Caveat',cursive;font-weight:700;font-size:1.15rem;line-height:1;box-shadow:0 12px 28px rgba(192,127,31,.5);animation:legendPulse 2.2s ease-in-out infinite}
 #legendBtn::before{content:"";position:absolute;inset:-10px;border:2px dashed rgba(255,205,138,.9);border-radius:50%;animation:legendSpin 16s linear infinite}
 @keyframes legendPulse{0%,100%{transform:scale(1);box-shadow:0 14px 34px rgba(192,127,31,.5),0 0 0 0 rgba(232,161,61,.55)}50%{transform:scale(1.07);box-shadow:0 20px 48px rgba(192,127,31,.65),0 0 0 18px rgba(232,161,61,0)}}
 @keyframes legendSpin{to{transform:rotate(360deg)}}
@@ -148,8 +148,45 @@ h2 em{font-style:italic;color:var(--pine-600)}
       <div class="chron-pages" id="chronPages">
         <div class="chron-page on">
           <img src="{{IMG:sk1}}" alt="Скетч тушью: долина Катуни с порогами">
-          <div class="chron-note">На Катуни — рассветы, пороги и родниковая вода…</div>
+          <div class="chron-note">Катуни — пороги, перекаты и родниковая вода. По её берегам — золотой корень (родиола розовая) и левзея, а выше по галечникам — душистый иван-чай.</div>
         </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk2}}" alt="Скетч тушью: Телецкое озеро и кедры">
+          <div class="chron-note">Телецкое озеро — глубина и тишина кедров. В прибрежных кедровниках — брусника и черника, на тенистых склонах прячется золотой корень.</div>
+        </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk3}}" alt="Скетч тушью: серпантин Чике-Тамана">
+          <div class="chron-note">Чике-Таман — дороги, которые мы знаем наизусть. По скальным осыпям — горный чабрец и горечавка, у самой тропы — подушечки камнеломки.</div>
+        </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk4}}" alt="Скетч тушью: каменные грибы Алтая">
+          <div class="chron-note">Каменные грибы — здесь время идёт иначе. В распадках между скалами — душица и змеевик, по склонам волнами идёт ковыльная степь.</div>
+        </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk5}}" alt="Скетч тушью: цветущий маральник на склоне">
+          <div class="chron-note">Маральник цветёт — значит, весна пришла на склон. Вместе с ним просыпается золотой корень, а по лугам — первоцветы и купальницы.</div>
+        </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk6}}" alt="Скетч тушью: горный водопад">
+          <div class="chron-note">Водопад — вода, которая поёт даже во сне. В брызгах у его подножия — мхи и папоротник, выше по солнцу — купальницы-огоньки.</div>
+        </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk7}}" alt="Скетч тушью: горное озеро и конь на берегу">
+          <div class="chron-note">Горные озёра и альпийские луга. Здесь цветут горечавки и ветреницы, а по сочным лугам разрастается родиола розовая.</div>
+        </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk8}}" alt="Скетч тушью: курганы в степи">
+          <div class="chron-note">Курганы — степь помнит своих богатырей. Между ними — ковыль и горькая полынь, по тёплым склонам — степной чабрец и зверобой.</div>
+        </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk9}}" alt="Скетч тушью: старый кедр над озером">
+          <div class="chron-note">Старый кедр над водой — наш молчаливый дед. Под его лапами — брусничник, по сырым берегам — багульник, а в шишках — будущие орехи.</div>
+        </div>
+        <div class="chron-page">
+          <img src="{{IMG:sk10}}" alt="Скетч тушью: река в каменном каньоне">
+          <div class="chron-note">Каньон гудит, как варган, на всю долину. По галечникам — облепиха и шиповник, на прогретых солнцем камнях снова — чабрец.</div>
+        </div>
+      </div>
         <div class="chron-page">
           <img src="{{IMG:sk2}}" alt="Скетч тушью: Телецкое озеро и кедры">
           <div class="chron-note">Телецкое озеро — глубина и тишина кедров…</div>
@@ -204,10 +241,14 @@ h2 em{font-style:italic;color:var(--pine-600)}
       <p>Мы — практикующие фитотерапевты и продолжаем дело сибирской фитотерапии и традиций Горного Алтая: ходим в горы, собираем растения, записываем наблюдения и делимся опытом друг с другом.</p>
     </div>
     <div class="know-strip">
-      <figure class="know-frame reveal"><img src="{{IMG:pk1}}" alt="Мультяшные основатели AltayEco на горной тропе"><figcaption>а вот и мы…</figcaption></figure>
-      <figure class="know-frame reveal d1"><img src="{{IMG:pk2}}" alt="Мультяшная травница собирает травы в лукошко"><figcaption>собираем — и благодарим горы</figcaption></figure>
-      <figure class="know-frame reveal d2"><img src="{{IMG:pk3}}" alt="Записываем наблюдения в блокнот"><figcaption>каждый лист — в блокнот</figcaption></figure>
-      <figure class="know-frame reveal d3"><img src="{{IMG:pk4}}" alt="Обмениваемся сборами и находками"><figcaption>делимся находками</figcaption></figure>
+      <figure class="know-frame reveal"><img src="{{IMG:pk1}}" alt="Тушь по пергаменту: мы идём по горной тропе" data-full="{{IMG:pk1}}"><figcaption>а вот и мы…</figcaption></figure>
+      <figure class="know-frame reveal d1"><img src="{{IMG:pk2}}" alt="Тушь по пергаменту: травница собирает травы в лукошко" data-full="{{IMG:pk2}}"><figcaption>собираем — и благодарим горы</figcaption></figure>
+      <figure class="know-frame reveal d2"><img src="{{IMG:pk3}}" alt="Тушь по пергаменту: записываем наблюдения в блокнот" data-full="{{IMG:pk3}}"><figcaption>каждый лист — в блокнот</figcaption></figure>
+      <figure class="know-frame reveal d3"><img src="{{IMG:pk4}}" alt="Тушь по пергаменту: обмениваемся сборами" data-full="{{IMG:pk4}}"><figcaption>делимся находками</figcaption></figure>
+      <figure class="know-frame reveal"><img src="{{IMG:pk5}}" alt="Тушь по пергаменту: сушим пучки трав под крышей избы" data-full="{{IMG:pk5}}"><figcaption>сушим под крышей избы</figcaption></figure>
+      <figure class="know-frame reveal"><img src="{{IMG:pk6}}" alt="Тушь по пергаменту: взвешиваем травы на весах" data-full="{{IMG:pk6}}"><figcaption>точность — наша привычка</figcaption></figure>
+      <figure class="know-frame reveal"><img src="{{IMG:pk7}}" alt="Тушь по пергаменту: пьём травяной чай вдвоём" data-full="{{IMG:pk7}}"><figcaption>и обязательно — чай</figcaption></figure>
+      <figure class="know-frame reveal"><img src="{{IMG:pk8}}" alt="Тушь по пергаменту: собираем гербарий" data-full="{{IMG:pk8}}"><figcaption>гербарий — наш учебник</figcaption></figure>
     </div>
   </div>
 </section>
@@ -292,6 +333,11 @@ h2 em{font-style:italic;color:var(--pine-600)}
       <p class="poem-author">С. Гнездилов</p>
     </div>
   </div>
+</div>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-x" id="lightboxClose" type="button" aria-label="Закрыть">✕</button>
+  <img id="lightboxImg" src="" alt="Увеличенный рисунок">
 </div>
 
 <section class="sec stats-sec" id="stats">
@@ -392,21 +438,23 @@ h2 em{font-style:italic;color:var(--pine-600)}
 <button id="toTop" aria-label="Наверх">↑</button>
 
 <style>
-.stats-sec{background:var(--pine-950);padding:76px 0 0}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.stat{border:1px solid rgba(232,161,61,.45);border-radius:18px;padding:28px 22px;text-align:center;background:rgba(255,255,255,.03);transition:transform .3s,border-color .3s}
-.stat:hover{transform:translateY(-6px);border-color:var(--amber)}
-.stat b{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:900;color:var(--amber-soft);margin-bottom:6px}
-.stat span{color:rgba(255,255,255,.75);font-size:.92rem}
+.stats-sec{background:var(--cream);padding:76px 0 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat{border:1px solid rgba(23,58,52,.16);border-radius:18px;padding:30px 22px;text-align:center;background:#fffdf6;box-shadow:0 16px 38px rgba(23,58,52,.09);transform:rotate(-1deg);transition:transform .3s,box-shadow .3s}
+.stat:nth-child(2n){transform:rotate(1deg)}
+.stat:hover{transform:rotate(0) translateY(-6px);box-shadow:0 24px 50px rgba(23,58,52,.14)}
+.stat b{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:900;color:var(--pine-900);margin-bottom:2px}
+.stat b::after{content:"";display:block;width:62px;height:3px;border-radius:3px;background:var(--amber);margin:10px auto 0}
+.stat span{color:var(--ink-soft);font-size:.92rem}
 @media (max-width:920px){.stats-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.stats-grid{grid-template-columns:1fr}}
-.marquee{margin-top:64px;overflow:hidden;border-top:1px solid rgba(255,255,255,.12);padding:18px 0;background:var(--pine-900)}
+.marquee{margin-top:64px;overflow:hidden;border-top:1px solid rgba(23,58,52,.1);padding:18px 0;background:var(--pine-100)}
 .marquee-in{display:flex;align-items:center;gap:34px;white-space:nowrap;animation:mq 26s linear infinite;width:max-content}
-.marquee-in span{color:rgba(255,255,255,.8);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
-.marquee-in i{color:var(--amber);font-style:normal}
+.marquee-in span{color:var(--pine-900);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+.marquee-in i{color:var(--amber-deep);font-style:normal}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
-.phil-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.phil-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:stretch}
 #philosophy{background-image:radial-gradient(rgba(46,107,94,.13) 1.5px,transparent 1.5px);background-size:26px 26px}
 .squig{display:block}
 .squig path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s ease .5s}
@@ -422,9 +470,9 @@ h2 em{font-style:italic;color:var(--pine-600)}
 .phil-note b{display:block;font-size:1.1rem;margin-bottom:4px}
 .phil-note p{color:var(--ink-soft);font-size:.96rem}
 .phil-art{position:relative}
-.phil-mount{position:relative;z-index:1;animation:philfloat 6.5s ease-in-out infinite}
-.phil-mount img{width:100%;height:auto;display:block}
-@keyframes philfloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-12px) rotate(.6deg)}}
+.phil-mount{position:relative;z-index:1;height:100%;animation:philfloat 6.5s ease-in-out infinite}
+.phil-mount img{width:100%;height:calc(100% - 84px);object-fit:cover;object-position:center;display:block}
+@keyframes philfloat{0%,100%{transform:translateY(0) rotate(-.4deg)}50%{transform:translateY(-9px) rotate(.4deg)}}
 .phil-overlay{position:absolute;left:0;right:0;bottom:4%;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;pointer-events:none}
 .phil-overlay::before{content:"";position:absolute;inset:-34px -40px;background:radial-gradient(closest-side,rgba(246,250,247,.92),rgba(246,250,247,0));z-index:-1}
 .phil-slogan{font-family:'Caveat',cursive;font-size:3rem;line-height:1.05;font-weight:700;color:var(--pine-950);text-shadow:0 1px 0 rgba(246,250,247,.9)}
@@ -443,24 +491,24 @@ h2 em{font-style:italic;color:var(--pine-600)}
 
 .container-wide{width:min(1420px,97%)}
 .travel-sec{padding-top:150px}
-.chronicle{position:relative;max-width:940px;margin:0 auto;padding:0 10px}
+.chronicle{position:relative;max-width:1080px;margin:0 auto;padding:0 10px}
 .chron-head{text-align:center}
 .chron-head h2{color:var(--pine-900)}
 .chron-head h2 em{color:var(--pine-600)}
 .chron-head .kicker{color:var(--amber-deep)}
 .chron-intro{font-family:'Caveat',cursive;font-size:1.7rem;line-height:1.3;color:var(--ink-soft);max-width:720px;margin:12px auto 0}
-.chron-pages{perspective:1200px;max-width:820px;margin:26px auto 0}
-.chron-page{display:none;position:relative;line-height:0}
-.chron-page.on{display:block;animation:pageflip .8s ease}
-@keyframes pageflip{from{opacity:0;transform:rotateX(-9deg) translateY(16px)}to{opacity:1;transform:none}}
+.chron-pages{max-width:980px;margin:30px auto 0}
+.chron-page{display:none;position:relative}
+.chron-page.on{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center;animation:pageflip .8s ease}
+@keyframes pageflip{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .chron-page img{width:100%;height:auto;display:block}
-.chron-note{position:absolute;left:8%;right:8%;bottom:6%;text-align:center;font-family:'Caveat',cursive;font-size:2.1rem;line-height:1.12;color:#26302b;text-shadow:0 1px 0 rgba(255,255,255,.9),0 0 16px rgba(255,255,255,.95);transform:rotate(-1.2deg);pointer-events:none}
-.chron-page:nth-child(2n) .chron-note{transform:rotate(1deg)}
-.chron-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:20px}
+.chron-note{font-family:'Caveat',cursive;font-size:1.62rem;line-height:1.32;color:#26302b;transform:rotate(-1deg);padding-right:6px}
+.chron-page:nth-child(2n) .chron-note{transform:rotate(.8deg)}
+.chron-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:26px}
 .chron-nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(23,58,52,.25);background:rgba(255,255,255,.8);color:var(--pine-900);font-size:1.1rem;cursor:pointer;transition:background .3s,transform .3s}
 .chron-nav button:hover{background:var(--amber-soft);transform:scale(1.08)}
 #chronCount{font-family:'Caveat',cursive;font-size:1.4rem;color:var(--ink-soft)}
-@media (max-width:640px){.chron-note{font-size:1.4rem}.chron-intro{font-size:1.4rem}}
+@media (max-width:860px){.chron-page.on{grid-template-columns:1fr;gap:14px}.chron-note{font-size:1.45rem;text-align:center;padding:0 8px}.chron-intro{font-size:1.4rem}}
 
 .knowledge-sec{background:var(--cream-2)}
 .know-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:40px}
@@ -471,6 +519,13 @@ h2 em{font-style:italic;color:var(--pine-600)}
 .know-frame:hover{transform:rotate(0) translateY(-8px);box-shadow:0 26px 54px rgba(23,58,52,.2)}
 .know-frame img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;display:block}
 .know-frame figcaption{font-family:'Caveat',cursive;font-size:1.45rem;color:var(--pine-900);text-align:center;margin-top:10px;transform:rotate(-.6deg)}
+.know-frame{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;z-index:210;background:rgba(18,46,42,.82);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:30px;opacity:0;pointer-events:none;transition:opacity .3s}
+.lightbox.open{opacity:1;pointer-events:auto}
+.lightbox img{max-width:min(920px,94vw);max-height:86vh;border-radius:14px;box-shadow:0 40px 100px rgba(0,0,0,.5);transform:scale(.94);transition:transform .3s}
+.lightbox.open img{transform:none}
+.lightbox-x{position:absolute;top:18px;right:20px;width:44px;height:44px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fffdf6;font-size:1.1rem;cursor:pointer;transition:background .3s}
+.lightbox-x:hover{background:rgba(255,255,255,.32)}
 @media (max-width:980px){.know-strip{grid-template-columns:1fr 1fr}}
 @media (max-width:540px){.know-strip{grid-template-columns:1fr}}
 
@@ -479,13 +534,15 @@ h2 em{font-style:italic;color:var(--pine-600)}
 .modal-box{position:relative;max-width:640px;width:100%;max-height:86vh;overflow:auto;background:linear-gradient(160deg,#f7f1e3,#efe6d0);border-radius:20px;padding:52px 48px 44px;box-shadow:0 40px 90px rgba(0,0,0,.45);transform:translateY(18px) scale(.97);transition:transform .35s}
 .modal.open .modal-box{transform:none}
 .modal-box::before{content:"";position:absolute;inset:10px;border:1px solid rgba(23,58,52,.18);border-radius:14px;pointer-events:none}
+.altai-box::before{display:none}
+.altai-box{padding-top:44px}
 .modal-box h3{font-size:2rem;color:#3d3223;margin:6px 0 18px}
 .modal-box p{color:#4b4030;font-size:1.02rem;line-height:1.7;margin-bottom:14px}
 .modal-kicker{display:inline-block;font-size:.75rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-deep)}
 .modal-x{position:absolute;top:14px;right:16px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(23,58,52,.12);color:#3d3223;font-size:1rem;cursor:pointer;transition:background .3s}
 .modal-x:hover{background:rgba(23,58,52,.24)}
 @media (max-width:560px){.modal-box{padding:44px 26px 32px}}
-.legend-face{display:block;width:140px;height:140px;object-fit:cover;object-position:top;margin:0 auto 10px;border-radius:50%;box-shadow:0 10px 26px rgba(23,58,52,.22);animation:elderbob 5s ease-in-out infinite}
+.legend-face{display:block;width:min(300px,70%);margin:-14px auto 2px;animation:elderbob 5s ease-in-out infinite}
 @keyframes elderbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
 .altai-box h3{font-family:'Caveat',cursive;font-size:2.4rem}
 .poem-video-wrap{margin:4px 0 20px}
@@ -562,7 +619,14 @@ document.getElementById('legendClose').addEventListener('click',closeModals);
 document.getElementById('altaiClose').addEventListener('click',closeModals);
 lm.addEventListener('click',function(e){if(e.target===lm)closeModals();});
 am.addEventListener('click',function(e){if(e.target===am)closeModals();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModals();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModals();lbClose();}});
+var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg');
+document.querySelectorAll('.know-frame img').forEach(function(im){
+  im.addEventListener('click',function(){lbImg.src=im.src;lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';});
+});
+function lbClose(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.getElementById('lightboxClose').addEventListener('click',lbClose);
+lb.addEventListener('click',function(e){if(e.target===lb)lbClose();});
 var io=new IntersectionObserver(function(es){
   es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
 },{threshold:.12});
