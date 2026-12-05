@@ -12,14 +12,18 @@ jobs:
       - name: Download files
         run: |
           python3 -c '
-          import json,urllib.request,os
+          import json,urllib.request,urllib.error,os
           items=json.load(open("_fetch/queue.json"))
           for it in items:
-              req=urllib.request.Request(it["url"], headers={"User-Agent":"fetch-img"})
-              data=urllib.request.urlopen(req, timeout=120).read()
-              name=os.path.join("images", it["name"])
-              open(name,"wb").write(data)
-              print(name, len(data))
+              try:
+                  req=urllib.request.Request(it["url"], headers={"User-Agent":"fetch-img"})
+                  data=urllib.request.urlopen(req, timeout=120).read()
+                  name=os.path.join("images", it["name"])
+                  open(name,"wb").write(data)
+                  print("SAVED", name, len(data))
+              except urllib.error.HTTPError as e:
+                  print("FAIL", it["name"], e.code)
+                  print(e.read().decode()[:800])
           '
       - name: Commit
         run: |
