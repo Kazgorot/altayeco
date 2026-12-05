@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AltayEco — травы с Алтая</title>
+<meta name="description" content="AltayEco · травы с Алтая. Фитотерапия, которую мы знаем на практике: изучаем растения Горного Алтая и составляем сборы.">
+<link rel="icon" type="image/png" href="{{IMG:favicon}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,700&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--pine-950:#122e2a;--pine-900:#173a34;--pine:#2e6b5e;--pine-600:#3f8a77;--pine-100:#dcefe6;
+--sky:#e8f3f6;--cream:#f6faf7;--cream-2:#ecf4ef;--white:#ffffff;
+--amber:#e8a13d;--amber-deep:#c07f1f;--amber-soft:#f7cd8a;
+--ink:#1d2b27;--ink-soft:#586e66;
+--serif:'Playfair Display',serif;--sans:'Manrope',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden}
+img{max-width:100%}
+h1,h2,h3{font-family:var(--serif);line-height:1.12;font-weight:800}
+h2{font-size:clamp(1.9rem,3.6vw,2.7rem)}
+h2 em{font-style:italic;color:var(--pine-600)}
+.container{width:min(1180px,92%);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:100px;font-weight:800;font-size:1rem;text-decoration:none;cursor:pointer;border:none;transition:transform .3s,box-shadow .3s;font-family:var(--sans)}
+.btn:hover{transform:translateY(-3px)}
+.btn-cta{background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:#fffdf6;box-shadow:0 14px 34px rgba(192,127,31,.35)}
+.btn-cta:hover{box-shadow:0 20px 44px rgba(192,127,31,.45)}
+.btn-outline{background:rgba(255,255,255,.92);color:var(--pine-900);box-shadow:inset 0 0 0 2px rgba(23,58,52,.3)}
+.btn-outline:hover{box-shadow:inset 0 0 0 2px var(--pine-600)}
+.btn-dark{background:var(--pine-900);color:var(--cream)}
+.btn-dark:hover{background:var(--pine)}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pine-600)}
+.kicker::before{content:"";width:26px;height:2px;background:var(--amber);border-radius:2px}
+.sec{padding:96px 0}
+.sec-head{max-width:720px;margin-bottom:52px}
+.sec-head p{margin-top:16px;color:var(--ink-soft);font-size:1.05rem}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.reveal.on{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+#header{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;transition:background .4s,box-shadow .4s,padding .4s}
+#header.scrolled{background:rgba(18,46,42,.94);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(18,46,42,.25);padding:9px 0}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo img{height:46px;display:block}
+#header nav{display:flex;gap:26px}
+#header nav a{color:rgba(255,255,255,.85);text-decoration:none;font-weight:700;font-size:.92rem;transition:color .3s}
+#header nav a:hover{color:var(--amber-soft)}
+.header-cta{background:linear-gradient(135deg,var(--amber),var(--amber-deep));color:#fffdf6;padding:10px 22px;border-radius:100px;font-weight:800;font-size:.88rem;text-decoration:none;box-shadow:0 10px 26px rgba(192,127,31,.4);transition:transform .3s}
+.header-cta:hover{transform:translateY(-2px)}
+@media (max-width:920px){#header nav{display:none}}
+
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;background:var(--pine-950)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;animation:kb 13s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,46,42,.55) 0%,rgba(18,46,42,.08) 32%,rgba(18,46,42,.05) 55%,rgba(18,46,42,.62) 100%)}
+.hero-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:11vh}
+.hero-in .kicker{color:var(--amber-soft)}
+.hero-in .kicker::before{background:var(--amber-soft)}
+.hero-in h1{color:#fff;font-size:clamp(2.2rem,5vw,3.9rem);max-width:820px;margin:18px 0 20px;text-shadow:0 4px 30px rgba(18,46,42,.5)}
+.hero-in h1 em{font-style:italic;color:var(--amber-soft)}
+.hero-in p{color:rgba(255,255,255,.9);max-width:640px;font-size:1.1rem;margin-bottom:32px}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+.hero-dots{position:absolute;right:5%;bottom:11vh;z-index:3;display:flex;flex-direction:column;gap:10px}
+.hero-dots button{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;cursor:pointer;padding:0;transition:background .3s}
+.hero-dots button.on{background:var(--amber)}
+@media (max-width:720px){.hero-dots{display:none}}
+
+.video-wrap{border-radius:30px;overflow:hidden;box-shadow:0 34px 80px rgba(23,58,52,.25);line-height:0}
+.video-wrap video{width:100%;height:auto;display:block;object-fit:cover}
+.travel-sec{background:var(--cream-2)}
+
+.tl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.tl-item{position:relative;padding-top:26px}
+.tl-item::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--pine-100),var(--pine-600));border-radius:3px}
+.tl-num{font-family:var(--serif);font-size:2rem;font-weight:900;color:var(--pine);margin-bottom:8px}
+.tl-item b{display:block;font-size:1.05rem;margin-bottom:6px}
+.tl-item p{color:var(--ink-soft);font-size:.95rem}
+@media (max-width:920px){.tl-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tl-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header id="header">
+  <div class="container header-in">
+    <a class="logo" href="#top" aria-label="AltayEco"><img src="{{IMG:logo}}" alt="AltayEco · травы с Алтая"></a>
+    <nav>
+      <a href="#history">История</a>
+      <a href="#philosophy">Принципы</a>
+      <a href="#products">Продукты</a>
+      <a href="#sites">Сайты</a>
+    </nav>
+    <a class="header-cta" href="https://www.wildberries.ru/catalog/384458029/detail.aspx" target="_blank" rel="noopener">Wildberries</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="slide on"><img src="{{IMG:slide1}}" alt="Горный Алтай"></div>
+  <div class="slide"><img src="{{IMG:slide2}}" alt="Горный Алтай"></div>
+  <div class="slide"><img src="{{IMG:slide3}}" alt="Горный Алтай"></div>
+  <div class="slide"><img src="{{IMG:slide4}}" alt="Горный Алтай"></div>
+  <div class="hero-shade"></div>
+  <div class="container hero-in">
+    <span class="kicker">AltayEco · травы с Алтая</span>
+    <h1>Мы знаем травы <em>не по каталогам</em></h1>
+    <p>Собирали, изучали и применяем их в фитотерапии больше 15 лет. Теперь составляем сборы и делимся ими с вами.</p>
+    <div class="hero-actions">
+      <a class="btn btn-cta" href="#products">Наши сборы</a>
+      <a class="btn btn-outline" href="https://www.wildberries.ru/catalog/384458029/detail.aspx" target="_blank" rel="noopener">Наш магазин на Wildberries</a>
+    </div>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<section class="sec travel-sec" id="travel">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Путешествия</span>
+      <h2>По дорогам <em>Горного Алтая</em></h2>
+      <p>Те самые места, где растут наши травы: Катуни, Телецкого озера, перевалов и горных долин.</p>
+    </div>
+    <div class="video-wrap reveal">
+      <video autoplay muted loop playsinline preload="metadata" src="altayeco_loop.mp4"></video>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="history">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">История</span>
+      <h2>Путь <em>AltayEco</em></h2>
+    </div>
+    <div class="tl-grid">
+      <div class="tl-item reveal">
+        <div class="tl-num">01</div>
+        <b>15+ лет фитотерапии</b>
+        <p>Изучение растений, прикладной литературы и практики применения трав в работе фитотерапевта.</p>
+      </div>
+      <div class="tl-item reveal d1">
+        <div class="tl-num">02</div>
+        <b>Дороги Горного Алтая</b>
+        <p>Путешествия по Катуни, Телецкому озеру, перевалам и долинам — там, где растут травы, которые мы знаем лично.</p>
+      </div>
+      <div class="tl-item reveal d2">
+        <div class="tl-num">03</div>
+        <b>5 лет назад родился AltayEco</b>
+        <p>Опыт превратился в дело: пришли к бережному производству травяных сборов.</p>
+      </div>
+      <div class="tl-item reveal d3">
+        <div class="tl-num">04</div>
+        <b>Сегодня — линейка сборов</b>
+        <p>Кора осины, лапчатка белая и «Детокс» — сборы, которые мы знаем, как составлять.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec stats-sec" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal"><b>5 лет</b><span>бренда AltayEco</span></div>
+      <div class="stat reveal d1"><b>15+ лет</b><span>фитотерапии</span></div>
+      <div class="stat reveal d2"><b>3</b><span>сбора в линейке</span></div>
+      <div class="stat reveal d3"><b>100%</b><span>травы Горного Алтая</span></div>
+    </div>
+  </div>
+  <div class="marquee"><div class="marquee-in">
+    <span>травы с Алтая</span><i>✳</i><span>фитотерапия</span><i>✳</i><span>Горный Алтай</span><i>✳</i><span>собственные сборы</span><i>✳</i><span>бережное производство</span><i>✳</i>
+    <span>травы с Алтая</span><i>✳</i><span>фитотерапия</span><i>✳</i><span>Горный Алтай</span><i>✳</i><span>собственные сборы</span><i>✳</i><span>бережное производство</span><i>✳</i>
+  </div></div>
+</section>
+
+<section class="sec" id="philosophy">
+  <div class="container phil-grid">
+    <div class="phil-text">
+      <div class="sec-head reveal">
+        <span class="kicker">Принципы</span>
+        <h2>Что для нас <em>значат травы</em></h2>
+      </div>
+      <div class="phil-item reveal"><b>Мы — фитотерапевты</b><p>Растения для нас — профессия и практика, а не строчки в описании товара.</p></div>
+      <div class="phil-item reveal d1"><b>Знаем, как составлять сборы</b><p>Какие травы, в какой пропорции и для чего — это наша ежедневная работа.</p></div>
+      <div class="phil-item reveal d2"><b>Травы Горного Алтая</b><p>Экологически чистые предгорья и долины, качество которых мы проверяем сами.</p></div>
+      <div class="phil-item reveal d3"><b>Бережное производство</b><p>Щадящая сушка, аккуратный помол и честный состав без лишних добавок.</p></div>
+    </div>
+    <div class="phil-art reveal"><img src="{{IMG:art}}" alt="Акварельные травы Алтая"></div>
+  </div>
+</section>
+
+<section class="sec products-sec" id="products">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Продукты</span>
+      <h2>Наша <em>линейка сборов</em></h2>
+      <p>Три продукта AltayEco на Wildberries — у каждого свой сайт с подробной историей.</p>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card reveal">
+        <div class="prod-img"><img src="{{IMG:prod_osina}}" alt="Кора осины AltayEco"></div>
+        <div class="prod-body">
+          <h3>Кора осины</h3>
+          <p>100% прессованная кора без добавок.</p>
+          <a class="btn btn-dark" href="https://kazgorot.github.io/osina/" target="_blank" rel="noopener">Открыть сайт</a>
+        </div>
+      </div>
+      <div class="prod-card reveal d1">
+        <div class="prod-img"><img src="{{IMG:prod_lapt}}" alt="Лапчатка белая AltayEco"></div>
+        <div class="prod-body">
+          <h3>Лапчатка белая</h3>
+          <p>Капсулы экстракта корня лапчатки.</p>
+          <a class="btn btn-dark" href="https://kazgorot.github.io/laptchatka/" target="_blank" rel="noopener">Открыть сайт</a>
+        </div>
+      </div>
+      <div class="prod-card reveal d2">
+        <div class="prod-img"><img src="{{IMG:prod_detox}}" alt="Детокс AltayEco"></div>
+        <div class="prod-body">
+          <h3>Детокс</h3>
+          <p>Травяной сбор для очищения организма.</p>
+          <a class="btn btn-dark" href="https://kazgorot.github.io/detox/" target="_blank" rel="noopener">Открыть сайт</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sites-sec" id="sites">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Сайты</span>
+      <h2>Наши <em>страницы</em></h2>
+      <p>У каждого продукта — собственный лендинг. Список будет пополняться.</p>
+    </div>
+    <div class="sites-grid">
+      <a class="site-card reveal" href="https://kazgorot.github.io/osina/" target="_blank" rel="noopener">
+        <div class="site-img"><img src="{{IMG:site_osina}}" alt="Сайт «Кора осины»"><span class="site-arrow">→</span></div>
+        <b>Кора осины</b><span class="site-sub">kazgorot.github.io/osina</span>
+      </a>
+      <a class="site-card reveal d1" href="https://kazgorot.github.io/laptchatka/" target="_blank" rel="noopener">
+        <div class="site-img"><img src="{{IMG:site_lapt}}" alt="Сайт «Лапчатка белая»"><span class="site-arrow">→</span></div>
+        <b>Лапчатка белая</b><span class="site-sub">kazgorot.github.io/laptchatka</span>
+      </a>
+      <a class="site-card reveal d2" href="https://kazgorot.github.io/detox/" target="_blank" rel="noopener">
+        <div class="site-img"><img src="{{IMG:site_detox}}" alt="Сайт «Детокс»"><span class="site-arrow">→</span></div>
+        <b>Детокс</b><span class="site-sub">kazgorot.github.io/detox</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer id="footer">
+  <div class="container footer-in">
+    <div class="footer-brand">
+      <div class="footer-logo"><img src="{{IMG:logo}}" alt="AltayEco"></div>
+      <p>© AltayEco · травы с Алтая</p>
+    </div>
+    <div class="footer-others">
+      <b>Другие наши сайты:</b>
+      <div class="footer-links">
+        <a href="https://kazgorot.github.io/osina/">Кора осины</a>
+        <a href="https://kazgorot.github.io/laptchatka/">Лапчатка белая</a>
+        <a href="https://kazgorot.github.io/detox/">Детокс</a>
+        <a href="https://www.wildberries.ru/catalog/384458029/detail.aspx" target="_blank" rel="noopener">Наш магазин на Wildberries</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="Наверх">↑</button>
+
+<style>
+.stats-sec{background:var(--pine-950);padding:76px 0 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.stat{border:1px solid rgba(232,161,61,.45);border-radius:18px;padding:28px 22px;text-align:center;background:rgba(255,255,255,.03);transition:transform .3s,border-color .3s}
+.stat:hover{transform:translateY(-6px);border-color:var(--amber)}
+.stat b{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:900;color:var(--amber-soft);margin-bottom:6px}
+.stat span{color:rgba(255,255,255,.75);font-size:.92rem}
+@media (max-width:920px){.stats-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.stats-grid{grid-template-columns:1fr}}
+.marquee{margin-top:64px;overflow:hidden;border-top:1px solid rgba(255,255,255,.12);padding:18px 0;background:var(--pine-900)}
+.marquee-in{display:flex;align-items:center;gap:34px;white-space:nowrap;animation:mq 26s linear infinite;width:max-content}
+.marquee-in span{color:rgba(255,255,255,.8);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
+.marquee-in i{color:var(--amber);font-style:normal}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.phil-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:center}
+.phil-item{padding:18px 0 16px;border-top:1px solid var(--pine-100)}
+.phil-item b{display:block;font-size:1.08rem;margin-bottom:4px}
+.phil-item p{color:var(--ink-soft);font-size:.96rem}
+.phil-art img{border-radius:26px;box-shadow:0 26px 60px rgba(23,58,52,.18)}
+@media (max-width:920px){.phil-grid{grid-template-columns:1fr}}
+
+.products-sec{background:var(--cream-2)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.prod-card{background:var(--white);border-radius:24px;overflow:hidden;box-shadow:0 18px 44px rgba(23,58,52,.1);transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.prod-card:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(23,58,52,.16)}
+.prod-img{aspect-ratio:4/3;overflow:hidden}
+.prod-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.prod-card:hover .prod-img img{transform:scale(1.05)}
+.prod-body{padding:24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.prod-body p{color:var(--ink-soft);font-size:.95rem;flex:1}
+@media (max-width:920px){.prod-grid{grid-template-columns:1fr}}
+
+.sites-sec{background:var(--sky)}
+.sites-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.site-card{text-decoration:none;color:var(--ink);background:var(--white);border-radius:22px;overflow:hidden;box-shadow:0 16px 40px rgba(23,58,52,.1);transition:transform .3s,box-shadow .3s;display:block}
+.site-card:hover{transform:translateY(-8px);box-shadow:0 26px 56px rgba(23,58,52,.16)}
+.site-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.site-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.site-card:hover .site-img img{transform:scale(1.06)}
+.site-arrow{position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--amber);color:#fffdf6;display:flex;align-items:center;justify-content:center;font-size:1.25rem;box-shadow:0 10px 24px rgba(192,127,31,.4);transition:transform .3s}
+.site-card:hover .site-arrow{transform:translateX(4px)}
+.site-card b{display:block;padding:18px 20px 2px;font-size:1.1rem}
+.site-sub{display:block;padding:0 20px 20px;color:var(--ink-soft);font-size:.85rem}
+
+#footer{background:var(--pine-950);padding:56px 0}
+.footer-in{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
+.footer-logo img{height:42px;margin-bottom:12px}
+.footer-brand p{color:rgba(255,255,255,.65);font-size:.9rem}
+.footer-others b{display:block;color:rgba(255,255,255,.85);font-size:.95rem;margin-bottom:12px}
+.footer-links{display:flex;gap:26px;flex-wrap:wrap}
+.footer-links a{color:rgba(255,255,255,.75);text-decoration:none;font-weight:600;font-size:.92rem;transition:color .3s}
+.footer-links a:hover{color:var(--amber-soft)}
+
+#toTop{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border-radius:50%;border:none;background:var(--pine-900);color:var(--cream);font-size:1.3rem;cursor:pointer;box-shadow:0 14px 34px rgba(18,46,42,.4);opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .35s,transform .35s;z-index:90}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{background:var(--pine)}
+</style>
+
+<script>
+var header=document.getElementById('header');
+var slides=document.querySelectorAll('.slide');
+var dotsWrap=document.getElementById('heroDots');
+var cur=0,timer;
+slides.forEach(function(_,i){
+  var b=document.createElement('button');
+  if(i===0)b.className='on';
+  b.addEventListener('click',function(){go(i);restart();});
+  dotsWrap.appendChild(b);
+});
+var dots=dotsWrap.querySelectorAll('button');
+function go(n){
+  slides[cur].classList.remove('on');dots[cur].classList.remove('on');
+  cur=(n+slides.length)%slides.length;
+  slides[cur].classList.add('on');dots[cur].classList.add('on');
+}
+function restart(){clearInterval(timer);timer=setInterval(function(){go(cur+1);},6000);}
+restart();
+window.addEventListener('scroll',function(){
+  header.classList.toggle('scrolled',window.scrollY>60);
+  document.getElementById('toTop').classList.toggle('show',window.scrollY>700);
+},{passive:true});
+document.getElementById('toTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
